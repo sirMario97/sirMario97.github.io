@@ -8,9 +8,13 @@
     </header>
     <div class="cards">
       {%- for it in items %}
-      <article class="card{% unless it.image %} plain{% endunless %}">
+      <article class="card">
         {%- if it.image %}
         <div class="shot"><img src="{{ it.image | relative_url }}" alt="" loading="lazy"></div>
+        {%- elsif it.ascii %}
+        <div class="shot term" aria-hidden="true"><pre class="ascii">{{ it.ascii }}</pre></div>
+        {%- else %}
+        <div class="shot gen" aria-hidden="true"><span class="matrix">{{ it.name.en }}</span></div>
         {%- endif %}
         <div class="in">
           <p class="label"><span lang="en">{{ it.kind.en }}</span><span lang="es">{{ it.kind.es }}</span>, {{ it.years }}</p>
@@ -18,6 +22,9 @@
           <p lang="en">{{ it.text.en }}</p>
           <p lang="es">{{ it.text.es }}</p>
           <p class="who"><span lang="en">{{ it.role.en }}</span><span lang="es">{{ it.role.es }}</span></p>
+          {%- if it.repo %}
+          <p class="src"><a href="{{ it.repo }}" rel="noopener"><span lang="en">Source code on GitHub</span><span lang="es">Código fuente en GitHub</span></a></p>
+          {%- endif %}
           <ul class="chips">{% for t in it.tech %}<li>{{ t }}</li>{% endfor %}</ul>
         </div>
       </article>
