@@ -71,6 +71,8 @@ layout: null
       "type": {{ it.kind.en | jsonify }},
       {%- if it.url %}
       "url": {{ it.url | jsonify }},
+      {%- elsif it.repo %}
+      "url": {{ it.repo | jsonify }},
       {%- endif %}
       "keywords": {{ it.tech | jsonify }}
     }{% unless forloop.last %},{% endunless %}

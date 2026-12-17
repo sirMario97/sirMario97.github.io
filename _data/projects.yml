@@ -1,3 +1,33 @@
+- name: {en: Milton Library, es: Milton Library}
+  years: "2026"
+  start: "2026"
+  end: "2026"
+  kind: {en: VS Code extension, es: Extensión de VS Code}
+  text:
+    en: A small pixel-art terminal that lives in the VS Code sidebar. Its eye blinks, follows the cursor and comments on your code, in English or Spanish. It is an unofficial fan project inspired by the Milton Library Assistant from The Talos Principle.
+    es: Una pequeña terminal en pixel art que vive en la barra lateral de VS Code. Su ojo parpadea, sigue al cursor y comenta tu código, en inglés o en español. Es un proyecto de fans no oficial, inspirado en el Milton Library Assistant de The Talos Principle.
+  role: {en: Personal project, es: Proyecto personal}
+  tech: [JavaScript, VS Code]
+  url: https://marketplace.visualstudio.com/items?itemName=sirMario97.milton-library
+  repo: https://github.com/sirMario97/milton-library
+  # Portada en texto. Las líneas van con 4 espacios de sangría.
+  ascii: |2
+                            ...,';;:cccccccc:;..
+                        ..,;:cccc::::ccccclloooolc;'.
+                     .',;:::;;;;:loodxkOkkxxkxxdocccc;;'..
+                  .',;;;,,;:coxldKNWWWMMMMWNNWWNNKkdolcccc:,.
+                .',;;,',;lxo:...dXWMMMMMMMMWNkloOXNNNX0koc:coo;.
+             ..,;:;,,,:ldl'   .kWMMMWXXNWMMMMXd..':d0XWWN0d:;lkd,
+           ..,;;,,'':loc.     lKMMMNl. .cOKNWNK:  ..';lxO0X0l,cxo,.
+         ..''....'cooc.       cONMMX;   .lOXWN0;       ,ddx0Ooccl:.
+       ..'..  .':odc.         .x0KKKkolcldO00xc.       .cxxxkkdl:,..
+     ..''..   ;dxolc;'         .lxxO0OkkxxO0kc.      .;looolllol:'..
+    ..'..    .':lloolc:,..       'lxkkkkkOkd,   ..':clc:::;,,;:;,'..
+    ......   ....',;;;:ccc::;;,''',:loddol:,,;:clllolc:;;,'........
+        .     ....'''',,,;;:cccccclllloooollllccc:c:::;,'..
+               ........'',,,,,,,,;;::::ccccc::::;;;,,''...
+                .................''',,,;;;,,''''''......
+                     ..............................
 - name: {en: SIVOT, es: SIVOT}
   years: "2021-2023"
   start: "2021"
@@ -62,4 +92,4 @@
     es: Un videojuego RPG que corre en el navegador.
   role: {en: Personal project, es: Proyecto personal}
   tech: [JavaScript, HTML, CSS]
-  url: https://github.com/sirMario97/Lilith
+  repo: https://github.com/sirMario97/Lilith

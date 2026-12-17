@@ -9,6 +9,9 @@
       {%- for l in p.links %}
       <li><a class="btn" href="{{ l.url }}" rel="me noopener">{{ l.name }}</a></li>
       {%- endfor %}
+      {%- if p.support %}
+      <li><a class="btn coffee" href="{{ p.support.url }}" rel="noopener">{% include cup.html %}<span lang="en">{{ p.support.label.en }}</span><span lang="es">{{ p.support.label.es }}</span></a></li>
+      {%- endif %}
     </ul>
   </div>
 </section>

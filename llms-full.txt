@@ -47,7 +47,7 @@ Technology: {{ j.tech | join: ", " }}
 {% for it in site.data.projects -%}
 ### {{ it.name.en }} ({{ it.years }})
 
-{{ it.kind.en }}. {{ it.text.en }} Role: {{ it.role.en }}. Technology: {{ it.tech | join: ", " }}.{% if it.url %} Link: {{ it.url }}{% endif %}
+{{ it.kind.en }}. {{ it.text.en }} Role: {{ it.role.en }}. Technology: {{ it.tech | join: ", " }}.{% if it.url %} Link: {{ it.url }}{% endif %}{% if it.repo %} Source: {{ it.repo }}{% endif %}
 
 {% endfor -%}
 ## Stack

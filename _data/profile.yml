@@ -17,6 +17,11 @@ links:
   - name: GitLab
     user: sir_mario97
     url: https://gitlab.com/sir_mario97
+# Enlace de apoyo. Sale en Contacto y, con floating en true, como botón flotante. No sale en el CV impreso.
+support:
+  floating: true
+  url: https://buymeacoffee.com/sirmario772
+  label: {en: Buy me a coffee, es: Invítame un café}
 status:
   en: Today, Delivery & Success Manager at ArkonData
   es: Hoy, Delivery & Success Manager en ArkonData

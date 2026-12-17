@@ -1,7 +1,13 @@
 {%- assign p = site.data.profile -%}
-<footer>
+<footer{% if p.support.floating %} class="with-fab"{% endif %}>
   <div class="wrap">
     <span><q>{{ p.quote.text }}</q> {{ p.quote.author }}</span>
     <span class="label">© {{ site.time | date: "%Y" }} {{ p.name }}</span>
   </div>
 </footer>
+{%- if p.support.floating %}
+<a class="fab" href="{{ p.support.url }}" rel="noopener">
+  {% include cup.html %}
+  <span class="fab-label"><span lang="en">{{ p.support.label.en }}</span><span lang="es">{{ p.support.label.es }}</span></span>
+</a>
+{%- endif %}

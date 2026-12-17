@@ -160,6 +160,15 @@ section[id] { padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--lin
 .card .shot { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--line); }
 .card .shot img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.25s ease; }
 .card:hover .shot img { filter: none; }
+.card .shot.gen { display: grid; place-items: center; padding: 16px; background-color: var(--bg); background-image: radial-gradient(var(--line) 1px, transparent 1.4px); background-size: 12px 12px; }
+.card .shot.gen span { font-size: clamp(24px, 2.6vw, 34px); line-height: 0.95; text-align: center; background: var(--bg); padding: 4px 8px; }
+/* text-art cover: a small terminal screen that stays dark in both themes */
+.card .shot.term { container-type: inline-size; display: grid; place-items: center; background: #0a0a0a; }
+.card .ascii { margin: 0; font: 400 6px/1.22 var(--f-mono); font-size: 2.4cqw; letter-spacing: 0; color: #ebe8dc; text-shadow: 0 0 0.9em rgba(235, 232, 220, 0.5); transform-origin: 50% 50%; }
+.card:hover .ascii { animation: blink 0.5s ease-in-out 1; }
+@keyframes blink { 0%, 100% { transform: scaleY(1); } 45%, 55% { transform: scaleY(0.06); } }
+.card .src { font: 500 12px/1.4 var(--f-mono); letter-spacing: 0.04em; }
+.card .src a { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .card .in { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card h3 { font: 500 21px/1.2 var(--f-sans); letter-spacing: -0.01em; }
 .card h3 a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
@@ -186,6 +195,17 @@ section[id] { padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--lin
 
 .contact .mail { display: inline-block; font: 400 clamp(20px, 4.4vw, 46px)/1.15 var(--f-mono); letter-spacing: -0.02em; overflow-wrap: anywhere; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .contact .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn.coffee { gap: 9px; border-color: var(--accent); }
+.btn.coffee .ico { width: 15px; height: 15px; fill: var(--accent); }
+.btn.coffee:hover { background: var(--accent); color: var(--on-accent); }
+.btn.coffee:hover .ico { fill: var(--on-accent); }
+/* floating support button: icon only at rest, the label slides out on hover or keyboard focus */
+.fab { position: fixed; right: 18px; bottom: 18px; z-index: 20; display: inline-flex; align-items: center; height: 48px; padding: 0 13px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 500 12px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+.fab .ico { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.fab-label { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.25s ease, margin-left 0.25s ease; }
+.fab:hover, .fab:focus-visible { background: var(--ink); color: var(--bg); }
+.fab:hover .fab-label, .fab:focus-visible .fab-label { max-width: 220px; margin-left: 10px; }
+footer.with-fab { padding-bottom: 84px; }
 
 footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--dim); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; align-items: baseline; }
@@ -215,7 +235,8 @@ footer q { font-style: italic; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .dot.live { animation: none; }
-  .toggle .knob, .toggle .ico, .card .shot img { transition: none; }
+  .toggle .knob, .toggle .ico, .card .shot img, .fab-label { transition: none; }
+  .card:hover .ascii { animation: none; }
 }
 
 /* Print: a plain two-page CV in the language that is active on screen */
@@ -223,7 +244,7 @@ footer q { font-style: italic; }
   :root, :root[data-theme="dark"] { --bg: #fff; --panel: #fff; --ink: #000; --dim: #444; --line: #bbb; --accent: #000; --on-accent: #fff; color-scheme: light; }
   @page { margin: 9mm 12mm; }
   body { font-size: 9pt; line-height: 1.28; }
-  .top, .actions, .widgets, #approach, #agents, #contact, .screen-only, .card .shot, .card .who, .card .chips, .job .chips, .sec-head .count, .tag, footer { display: none !important; }
+  .top, .actions, .widgets, #approach, #agents, #contact, .screen-only, .card .shot, .card .who, .card .src, .card .chips, .job .chips, .sec-head .count, .tag, .fab, footer { display: none !important; }
   .print-only { display: inline; }
   .label { font-size: 7pt; }
   .hero { background: none; padding: 0 0 8pt; }
@@ -238,7 +259,7 @@ footer q { font-style: italic; }
   .facts > div { padding: 4pt 7pt; gap: 1pt; border-top: 0 !important; border-left: 1px solid var(--line) !important; }
   .facts > div:first-child { border-left: 0 !important; }
   .facts dd { font-size: 8.5pt; }
-  section[id] { padding: 4pt 0; }
+  section[id] { padding: 3pt 0; }
   .sec-head { margin-bottom: 3pt; }
   .sec-head h2 { font-size: 12pt; font-weight: 600; }
   .job { grid-template-columns: 30mm 1fr; padding: 3pt 0; gap: 1pt 10pt; break-inside: avoid; }
@@ -254,15 +275,15 @@ footer q { font-style: italic; }
   .job .stat { grid-column: 2; flex-direction: row; align-items: baseline; gap: 5pt; padding-top: 1pt; }
   .stat .fig { gap: 1pt; }
   .stat .num, .stat .unit { font-size: 11pt; }
-  .cards { grid-template-columns: repeat(3, 1fr); gap: 5pt; }
+  .cards { grid-template-columns: repeat(4, 1fr); gap: 4pt; }
   .card { border-radius: 6pt; break-inside: avoid; }
-  .card .in { padding: 4pt 7pt; gap: 1pt; }
-  .card p { font-size: 8.5pt; }
+  .card .in { padding: 3pt 6pt; gap: 1pt; }
+  .card p { font-size: 8pt; }
   .card h3 { font-size: 9.5pt; font-weight: 600; }
-  .stack .row { grid-template-columns: 30mm 1fr; padding: 3pt 0; gap: 2pt 10pt; }
+  .stack .row { grid-template-columns: 30mm 1fr; padding: 2pt 0; gap: 2pt 10pt; }
   .chips { margin-top: 3pt; gap: 2pt; }
   .chips li { padding: 1.5pt 4pt; font-size: 6.5pt; }
-  .rows li { padding: 3pt 0; break-inside: avoid; }
+  .rows li { padding: 2pt 0; break-inside: avoid; }
   .rows .d, .stack .g { font-size: 9pt; }
   .two { gap: 4pt 20pt; }
   a { text-decoration: none !important; }

@@ -20,6 +20,10 @@ Para agregar un empleo se copia un bloque de `experience.yml` y se pone al inici
 
 Los años de experiencia y de liderazgo se calculan solos a partir de `since` en `profile.yml`.
 
+El enlace de apoyo (Buy Me a Coffee) está en `support`, dentro de `profile.yml`. Con `floating: true` aparece además un botón flotante abajo a la derecha; si se borra el bloque completo, desaparecen los dos.
+
+En `projects.yml`, `url` es el enlace del título y `repo` agrega la línea de código fuente. Un proyecto sin `image` muestra su nombre en matriz de puntos como portada, y uno con `ascii` muestra ese dibujo de texto en una pantalla oscura.
+
 La foto está desactivada. Para mostrarla se quita el signo de numeral de la línea `photo` en `profile.yml`.
 
 ## Estructura
